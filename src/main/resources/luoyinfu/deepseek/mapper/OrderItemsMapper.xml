@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="luoyinfu.deepseek.mapper.OrderItemsMapper">
+
+    <resultMap id="BaseResultMap" type="luoyinfu.deepseek.entity.OrderItems">
+            <id property="id" column="id" />
+            <result property="orderId" column="order_id" />
+            <result property="bookId" column="book_id" />
+            <result property="quantity" column="quantity" />
+            <result property="price" column="price" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,order_id,book_id,quantity,price
+    </sql>
+</mapper>

@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: deepseek
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/deepseek_app?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  ai:
+    openai:
+      base-url: https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1
+      api-key: ${DASHSCOPE_API_KEY}
+      temperature: 0.5
+      chat:
+        options:
+          model: deepseek-v4.1-flash
+      embedding:
+        options:
+          model: qwen3.7-text-embedding-flash
+          dimension: 1024
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 1000MB
+
+
+logging:
+  level:
+    org.springframework.ai.chat.client: debug
+    luoyinfu.deepseek.tools.ServiceTools: debug
+
+
+mybatis-plus:
+  mapper-locations: classpath*:luoyinfu/deepseek/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
